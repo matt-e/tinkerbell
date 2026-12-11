@@ -279,7 +279,19 @@ func (r *TaskReconciler) runTask(ctx context.Context, logger logr.Logger, task b
 	}
 
 	if task.VirtualMediaAction != nil {
-		ok, err := bmcClient.SetVirtualMedia(ctx, string(task.VirtualMediaAction.Kind), task.VirtualMediaAction.MediaURL)
+		kind, mediaURL := string(task.VirtualMediaAction.Kind), task.VirtualMediaAction.MediaURL
+		if task.VirtualMediaAction.KeepInsertedMedia && mediaURL != "" {
+			ok, err := bmcClient.InsertVirtualMedia(ctx, kind, mediaURL)
+			if err != nil {
+				return fmt.Errorf("failed to perform InsertVirtualMedia: %w", err)
+			}
+			md := bmcClient.GetMetadata()
+			logger.Info("virtual media inserted successfully", "providersAttempted", md.ProvidersAttempted, "successfulProvider", md.SuccessfulProvider, "ok", ok)
+
+			return nil
+		}
+
+		ok, err := bmcClient.SetVirtualMedia(ctx, kind, mediaURL)
 		if err != nil {
 			return fmt.Errorf("failed to perform SetVirtualMedia: %w", err)
 		}

@@ -48,6 +48,15 @@ type VirtualMediaAction struct {
 
 	// Kind represents the kind of virtual media.
 	Kind VirtualMediaKind `json:"kind"`
+
+	// KeepInsertedMedia, when true, inserts mediaURL into the first virtual media slot of the kind
+	// that holds no media, and ejects nothing. By default, inserting ejects every slot of the kind
+	// first, which on a BMC whose slots each list several kinds (for example CD and USBStick) also
+	// ejects media of another kind. Use it to attach several images at once, after a Task that
+	// ejects them (mediaURL empty). The Task fails if no slot of the kind is free. It has no effect
+	// when mediaURL is empty: an eject still ejects every slot of the kind.
+	// +optional
+	KeepInsertedMedia bool `json:"keepInsertedMedia,omitempty"`
 }
 
 // SecureBootAction represents a UEFI Secure Boot operation. Exactly one field must be set; to
