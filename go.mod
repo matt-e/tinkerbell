@@ -333,3 +333,10 @@ replace (
 replace k8s.io/cri-streaming => k8s.io/cri-streaming v0.36.4
 
 replace k8s.io/streaming => k8s.io/streaming v0.36.4
+
+// third_party/bmclib is basetenlabs/bmclib commit 23ffe07 (branch
+// virtual-media-insert-keep): bmclib v2.3.6 plus InsertVirtualMedia, which
+// keepInsertedMedia needs, until it is merged upstream. It is a copy rather
+// than a module version so that the build needs no token for the private
+// repository. third_party/bmclib/README.baseten.md says how to update it.
+replace github.com/bmc-toolbox/bmclib/v2 => ./third_party/bmclib
