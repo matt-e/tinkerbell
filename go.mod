@@ -333,3 +333,10 @@ replace (
 replace k8s.io/cri-streaming => k8s.io/cri-streaming v0.36.4
 
 replace k8s.io/streaming => k8s.io/streaming v0.36.4
+
+// third_party/bmclib is matt-e/bmclib commit 34bf069 (branch
+// virtual-media-slot): bmclib v2.3.6 plus SetVirtualMediaSlot, which
+// VirtualMediaAction.slot needs, until it is merged upstream. It is a copy rather
+// than a module version so that the build needs no token for the private
+// repository. third_party/bmclib/README.baseten.md says how to update it.
+replace github.com/bmc-toolbox/bmclib/v2 => ./third_party/bmclib
